@@ -12,6 +12,9 @@ const HEADER_PATHS : Array[String] = [
 
 # ── Form inputs ────────────────────────────────────────────────────────
 @onready var company_dropdown	: OptionButton	= %CompanyDropdown
+@onready var input_last_name	: LineEdit		= %InputLName
+@onready var input_first_name	: LineEdit		= %InputFName
+@onready var input_middle_name	: LineEdit		= %InputMi
 @onready var input_name			: LineEdit		= %InputName
 @onready var input_nick_name	: LineEdit		= %InputNickName
 @onready var input_role			: LineEdit		= %InputRole
@@ -109,7 +112,7 @@ func _ready() -> void:
 	for field: LineEdit in [
 		input_name, input_nick_name, input_role, input_number, input_department,
 		input_address, input_sss, input_tin, input_philhealth,
-		input_pagibig, input_ec_person, input_ec_number
+		input_pagibig, input_ec_person, input_ec_number, input_last_name, input_first_name, input_middle_name
 	]:
 		field.text_changed.connect(_on_field_changed)
 	input_name.item_rect_changed.connect(font_len)
@@ -143,6 +146,8 @@ func font_len() -> void:
 
 func _update_preview() -> void:
 	font_len()
+	# Merging the Names
+	input_name.text = "%s %s %s" % [input_first_name.text, input_middle_name.text, input_last_name.text]
 	# Front labels
 	lbl_name.text       = input_name.text
 	lbl_nick_name.text  = input_nick_name.text
@@ -287,6 +292,7 @@ func _on_yaml_save_selected(path: String, dialog: FileDialog) -> void:
 		input_pagibig.text,
 		input_ec_person.text,
 		int(input_ec_number.text),
+		0,
 		)
 
 	if write_error != OK:

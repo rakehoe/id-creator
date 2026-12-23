@@ -56,6 +56,7 @@ anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
 split_offsets = PackedInt32Array(-447)
+dragger_visibility = 1
 split_offset = -447
 
 [node name="LeftPanel" type="PanelContainer" parent="HSplit" unique_id=522311256]
@@ -63,6 +64,7 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="Body" type="VBoxContainer" parent="HSplit/LeftPanel" unique_id=642787152]
+propagate_maximum_size = false
 layout_mode = 2
 
 [node name="TitleLabel" type="Label" parent="HSplit/LeftPanel/Body" unique_id=1972370399]
@@ -118,6 +120,74 @@ layout_mode = 2
 size_flags_horizontal = 3
 theme_override_styles/normal = SubResource("StyleBoxFlat_mcdcf")
 placeholder_text = "Juan Dela Cruz"
+editable = false
+clear_button_enabled = true
+
+[node name="SeparateNames" type="HBoxContainer" parent="HSplit/LeftPanel/Body/Scroll/Form" unique_id=1593800482]
+layout_mode = 2
+
+[node name="LabelLName" type="Label" parent="HSplit/LeftPanel/Body/Scroll/Form/SeparateNames" unique_id=59486619]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1v8me")
+text = "Last Name:"
+vertical_alignment = 1
+
+[node name="InputLName" type="LineEdit" parent="HSplit/LeftPanel/Body/Scroll/Form/SeparateNames" unique_id=1603385047]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBoxFlat_mcdcf")
+placeholder_text = "Juan"
+clear_button_enabled = true
+
+[node name="LabelFName" type="Label" parent="HSplit/LeftPanel/Body/Scroll/Form/SeparateNames" unique_id=2017260268]
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1v8me")
+text = "First Name:"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="InputFName" type="LineEdit" parent="HSplit/LeftPanel/Body/Scroll/Form/SeparateNames" unique_id=766130300]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBoxFlat_mcdcf")
+placeholder_text = "Juan"
+clear_button_enabled = true
+
+[node name="Mi" type="Label" parent="HSplit/LeftPanel/Body/Scroll/Form/SeparateNames" unique_id=450497944]
+custom_maximum_size = Vector2(40, -1)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1v8me")
+text = "M.I.:"
+horizontal_alignment = 1
+vertical_alignment = 3
+
+[node name="InputMi" type="LineEdit" parent="HSplit/LeftPanel/Body/Scroll/Form/SeparateNames" unique_id=216577370]
+unique_name_in_owner = true
+custom_maximum_size = Vector2(40, -1)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_mcdcf")
+placeholder_text = "M"
+max_length = 1
+
+[node name="RowPhoneNumber" type="HBoxContainer" parent="HSplit/LeftPanel/Body/Scroll/Form" unique_id=1292662782]
+layout_mode = 2
+
+[node name="LabelPhoneNumber" type="Label" parent="HSplit/LeftPanel/Body/Scroll/Form/RowPhoneNumber" unique_id=1258267123]
+custom_minimum_size = Vector2(160, 0)
+layout_mode = 2
+theme_override_styles/normal = SubResource("StyleBoxEmpty_1v8me")
+text = "Phone Number:"
+vertical_alignment = 1
+
+[node name="InputPhoneNumber" type="LineEdit" parent="HSplit/LeftPanel/Body/Scroll/Form/RowPhoneNumber" unique_id=350691120]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_styles/normal = SubResource("StyleBoxFlat_mcdcf")
+placeholder_text = "09123456789"
+max_length = 11
 clear_button_enabled = true
 
 [node name="RowNickName" type="HBoxContainer" parent="HSplit/LeftPanel/Body/Scroll/Form" unique_id=929206958]
@@ -470,7 +540,6 @@ text = "Load YAML"
 layout_mode = 2
 
 [node name="RightPanel" type="ScrollContainer" parent="HSplit" unique_id=1483262083]
-custom_maximum_size = Vector2(400, -1)
 layout_mode = 2
 
 [node name="VBoxContainer" type="VBoxContainer" parent="HSplit/RightPanel" unique_id=219869956]
@@ -488,7 +557,6 @@ vertical_alignment = 2
 [node name="IDContainer" type="SubViewportContainer" parent="HSplit/RightPanel/VBoxContainer" unique_id=1220686428]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(400, 673.205)
-custom_maximum_size = Vector2(400, 673)
 layout_mode = 2
 size_flags_vertical = 3
 stretch = true
@@ -496,7 +564,7 @@ stretch = true
 [node name="IDviewport" type="SubViewport" parent="HSplit/RightPanel/VBoxContainer/IDContainer" unique_id=1995323642]
 unique_name_in_owner = true
 handle_input_locally = false
-size = Vector2i(400, 673)
+size = Vector2i(400, 674)
 size_2d_override = Vector2i(1284, 1980)
 size_2d_override_stretch = true
 render_target_update_mode = 4
@@ -532,15 +600,16 @@ texture = ExtResource("2_bg")
 unique_name_in_owner = true
 layout_mode = 1
 anchors_preset = -1
-anchor_left = 0.25999996
-anchor_top = 0.12982196
-anchor_right = 0.9141357
-anchor_bottom = 0.545117
-offset_left = 3.0517578e-05
+anchor_left = 0.17312706
+anchor_top = 0.06903512
+anchor_right = 1.0010087
+anchor_bottom = 0.6059038
+offset_left = 79.5
+offset_top = 3.0517578e-05
+offset_right = -79.50012
 grow_horizontal = 2
 grow_vertical = 2
 texture = ExtResource("3_b7t0n")
-expand_mode = 3
 stretch_mode = 3
 metadata/_edit_use_anchors_ = true
 
@@ -573,11 +642,13 @@ texture = ExtResource("5_jmc")
 
 [node name="FrontLabels" type="Control" parent="HSplit/RightPanel/VBoxContainer/IDContainer/IDviewport/IDCard/FrontSide" unique_id=85086479]
 layout_mode = 1
-anchors_preset = 15
+anchor_top = 0.09495549
 anchor_right = 1.0
-anchor_bottom = 1.0
+anchor_bottom = 1.0122309
+offset_bottom = 163.7948
 grow_horizontal = 2
 grow_vertical = 2
+scale = Vector2(1, 0.91727537)
 mouse_filter = 2
 metadata/_edit_use_anchors_ = true
 
@@ -871,7 +942,6 @@ vertical_alignment = 2
 [node name="ProfileContainer" type="SubViewportContainer" parent="HSplit/RightPanel/VBoxContainer" unique_id=424210821]
 unique_name_in_owner = true
 custom_minimum_size = Vector2(400, 400)
-custom_maximum_size = Vector2(1284, 1284)
 propagate_maximum_size = false
 layout_mode = 2
 stretch = true
