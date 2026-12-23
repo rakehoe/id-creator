@@ -30,6 +30,9 @@ const HEADER_PATHS : Array[String] = [
 @onready var browse_photo_btn	: Button		= %BrowsePhotoBtn
 @onready var browse_esig_btn	: Button		= %BrowseSigBtn
 @onready var browse_qr_btn		: Button		= %BrowseQrBtn
+var fname
+var mname
+var lname
 
 # ── Preview sides ──────────────────────────────────────────────────────
 @onready var front_side			: Control     = %FrontSide
@@ -145,9 +148,12 @@ func font_len() -> void:
 
 
 func _update_preview() -> void:
+	fname = input_first_name.text.strip_edges()
+	mname = input_middle_name.text.strip_edges()
+	lname = input_last_name.text.strip_edges()
 	font_len()
 	# Merging the Names
-	input_name.text = "%s %s %s" % [input_first_name.text, input_middle_name.text, input_last_name.text]
+	input_name.text = ("%s %s %s" % [fname, mname + "." if mname else "", lname]).replace("  ", " ").strip_edges()
 	# Front labels
 	lbl_name.text       = input_name.text
 	lbl_nick_name.text  = input_nick_name.text
@@ -444,8 +450,7 @@ func _on_export_pressed() -> void:
 func _do_export(chosen_path: String, dialog: FileDialog) -> void:
 	dialog.queue_free()
 	var f_letter := input_name.text.strip_edges().split(" ",false)[0][0]
-	var lname := input_name.text.strip_edges().split(" ", false)[-1].to_upper()
-	var short := f_letter + "_" + lname
+	var short = f_letter + "_" + lname
 	# Derive the save directory from the chosen path
 	var save_dir := chosen_path.get_base_dir()
 	
